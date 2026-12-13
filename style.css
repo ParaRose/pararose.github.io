@@ -1,0 +1,288 @@
+@font-face { font-family: PRDs; src: url("assets/prds.woff2") format("woff2"); font-display: swap }
+[hidden] { display: none !important }
+@font-face { font-family: Caps; src: url("assets/caps.woff2") format("woff2"); font-display: swap }
+
+:root {
+  color-scheme: dark;
+  --base: #10101e;
+  --panel: #19192e;
+  --text: #faf7ff;
+  --soft: #c1bfd3;
+  --pink: #ff8fa9;
+  --rule: #303047;
+  --head: 74px;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: var(--head); background: var(--base) }
+body, h1, h2, h3, p, figure { margin: 0 }
+body { font: 16px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased }
+::selection { color: #1e1430; background: var(--pink) }
+img, svg { display: block }
+svg { width: 20px; height: 20px; flex: none; fill: currentColor }
+.symbols { position: absolute; width: 0; height: 0 }
+a { color: inherit; text-decoration: none }
+button, input { color: inherit; font: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+a, button { -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s }
+button, a { touch-action: manipulation }
+:focus-visible { outline: 3px solid #ffbdcb; outline-offset: 5px }
+.wrap { width: min(84%, 1248px); margin-inline: auto }
+.skip-link { position: fixed; left: 20px; top: -100px; z-index: 30; background: var(--text); color: var(--base); padding: 8px }
+.skip-link:focus { top: 12px }
+
+/* Navigation */
+.header { background: #10101ff7; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #ffffff0d }
+.topbar { height: calc(var(--head) - 1px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+.brand, .utilities, .github, nav, h2, footer a { display: flex; align-items: center }
+.brand { font: 25px/1 PRDs, monospace; width: fit-content; gap: 10px; padding-block: 5px }
+.brand img { width: 33px; transition: transform .2s steps(3) }
+.brand:hover img { transform: rotate(-12deg) }
+nav { align-self: stretch; gap: clamp(38px, 4vw, 68px) }
+nav a { height: 100%; display: grid; place-items: center; position: relative; font-weight: 600; font-size: 15px; letter-spacing: .05em; color: #c6c6d9 }
+nav a::after { content: ""; position: absolute; bottom: 12px; width: 24px; height: 3px; background: currentColor; transform: scaleX(0); transition: transform .2s }
+nav a[aria-current]::after { transform: none }
+nav a:hover, nav a[aria-current], footer a:hover, .github:hover, .icon-btn:hover { color: var(--pink) }
+.utilities { justify-self: end; gap: 21px }
+.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; color: #e4e2f4; border-radius: 6px }
+.icon-btn:hover { background: #ffffff0b }
+.icon-btn svg { width: 22px; height: 22px }
+.github { height: 38px; gap: 9px; border: 1px solid #49495e; padding: 0 14px; border-radius: 6px; font: 600 15px/1 "Segoe UI", sans-serif }
+.github:hover { border-color: currentColor }
+.external { width: 14px; height: 14px }
+.menu-toggle { display: none }
+
+/* White in difference mode inverts the particles behind each letter. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(315px, 33.33vw, 680px);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #141414 35%, #ededed 65%);
+}
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+/* Keep the transition between R and D legible through the densest spray. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(94deg, #000 49%, #fff 52%);
+  mask-image: radial-gradient(ellipse 23% 39%, black 34%, transparent 100%);
+  opacity: .56;
+  pointer-events: none;
+}
+.hero h1 {
+  position: relative;
+  z-index: 2;
+  color: white;
+  mix-blend-mode: difference;
+  font: clamp(128px, 14.75vw, 270px)/1 PRDs, monospace;
+  padding-inline-start: .125em;
+}
+@media (max-width: 760px) {
+  .hero { height: clamp(228px, 59vw, 315px) }
+  .hero h1 { font-size: min(24vw, 128px) }
+}
+@media (forced-colors: active) {
+  .hero img, .hero::before { display: none }
+  .hero h1 { color: CanvasText; mix-blend-mode: normal }
+}
+
+/* Interactive project */
+.works { padding: clamp(38px, 3.35vw, 60px) 0 62px }
+h2 { font-size: 28px; line-height: 1.45; gap: 14px; letter-spacing: .035em; margin-bottom: 27px }
+h2 svg { width: 33px; height: 27px; color: var(--pink) }
+h2 span { color: #a19fbd; font: 15px/1 Caps, monospace; letter-spacing: .09em; margin: 6px 0 0 2px }
+.showcase {
+  border-radius: 14px;
+  border: 1px solid #373552;
+  background: #19192d;
+  display: grid;
+  grid-template-columns: 54% 46%;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px 0 0 13px;
+  background: #255965 url('assets/lagoon.webp') center 76% / cover no-repeat;
+  overflow: hidden;
+  min-height: 100%;
+}
+.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#0e193b88, transparent 22%); z-index: -1 }
+#pet { position: absolute; left: 50%; bottom: 21.6%; height: 65%; aspect-ratio: 12/13; transform: translateX(-50%); -webkit-user-select: none; user-select: none }
+#pet::before { content: ""; position: absolute; z-index: -1; width: 44%; height: 5.8%; bottom: 1.5%; left: 28%; background: radial-gradient(ellipse,#112331aa 0%, #12233050 45%, transparent 71%) }
+#pet:focus-visible { outline-color: white; border-radius: 28% }
+#pet img, #pet canvas { display: block; height: 100%; width: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #17273040) }
+.glass { color: white; background: #10182fbc; border: 1px solid #ffffff65; backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center }
+#motion { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50% }
+#motion:hover { background: #151329e0 }
+#motion svg { width: 14px; height: 14px }
+.outfit-name { position: absolute; left: 50%; transform: translateX(-50%); bottom: 5%; border-radius: 30px; height: 37px }
+.outfit-name span { font-size: 14px; font-weight: 600; text-align: center; min-width: 6em; line-height: 1; letter-spacing: .04em }
+.outfit-name button { width: 41px; height: 41px; display: grid; place-items: center }
+.outfit-name svg { width: 14px; height: 9px }
+#prev svg { transform: rotate(90deg) }
+#next svg { transform: rotate(-90deg) }
+.outfit-name button:hover { color: var(--pink) }
+
+.project-info { min-width: 0; align-self: center; padding: clamp(26px, 2.5vw, 40px) clamp(28px, 3vw, 48px) }
+.project-type { display: flex; gap: 9px; align-items: center; font-size: 13px; font-weight: 600; color: var(--pink); letter-spacing: .06em }
+.project-type span { display: block; width: 3px; height: 3px; background: var(--pink) }
+.project-info h3 { font-size: clamp(24px, 2.1vw, 32px); line-height: 1.4; margin: 8px 0 10px; letter-spacing: .04em }
+.project-info h3 span { color: var(--pink) }
+.project-info p, .member p { color: var(--soft); font-size: 15px; line-height: 1.8; text-wrap: pretty }
+.wardrobe { margin: 19px 0 24px }
+.wardrobe-heading, .actions, #auto { display: flex; align-items: center }
+.wardrobe-heading { justify-content: space-between; margin-bottom: 9px }
+h4 { font-size: 15px; margin: 0; font-weight: 600 }
+#auto { gap: 8px; font-size: 13px; color: #c9c8df; padding-block: 5px }
+#auto span { width: 31px; height: 18px; padding: 3px; background: #51516e; border-radius: 10px; transition: background .2s }
+#auto span::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: white; transition: transform .2s }
+#auto[aria-checked=true] span { background: var(--pink) }
+#auto[aria-checked=true] span::before { transform: translateX(13px); background: #171228 }
+.outfits { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px }
+.outfits button { position: relative; border: 1px solid #3c3c58; background: #292941; border-radius: 6px; aspect-ratio: 1; overflow: hidden }
+.outfits img { position: absolute; width: 113%; height: auto; left: -6.5%; top: -8%; pointer-events: none }
+.outfits button[aria-pressed=true] { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink); background: #5b354e }
+.actions { gap: 10px }
+.actions button { font-size: 14px; height: 39px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; white-space: nowrap; background: #282841; border-radius: 6px; border: 1px solid #464660; color: #f5f5ff }
+.actions .special { flex: 1.6; background: var(--pink); color: #291731; border-color: var(--pink) }
+.special svg { width: 17px; height: 17px }
+.extra { position: relative; flex: 1.1 }
+#more { width: 100% }
+#more svg { width: 10px; height: 7px }
+#more[aria-expanded=true] svg { transform: rotate(180deg) }
+#more-actions { position: absolute; bottom: calc(100% + 8px); right: 0; z-index: 2; background: #202035; box-shadow: 0 7px 24px #05051a70; border: 1px solid #484860; border-radius: 8px; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; width: 190px; gap: 4px }
+#more-actions button { border: 0; font-size: 13px }
+#status:not(:empty) { font-size: 13px; margin-top: 10px; color: var(--pink) }
+@media (hover: hover) {
+  .outfits button:hover { transform: translateY(-2px); border-color: var(--pink) }
+  .actions button:hover, #more-actions button:hover { background: #39395b; border-color: #8a84ac }
+  .actions .special:hover { background: #ffa6ba; border-color: #ffa6ba }
+  #auto:hover { color: white }
+}
+
+/* Team */
+.about { border-top: 1px solid var(--rule); padding: 52px 0 74px }
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 26px }
+.member { display: flex; gap: 24px; align-items: center; border: 1px solid #36344d; border-radius: 12px; padding: 25px 30px; background: linear-gradient(115deg,#342034, #1a192d 63%) }
+.member img { width: clamp(76px, 7.4vw, 110px); height: auto; flex: none; object-fit: contain }
+.member h3 { font: 600 clamp(19px,1.6vw,25px)/1.4 "Segoe UI", sans-serif }
+.member p { margin-top: 4px; letter-spacing: .05em }
+.member > span { margin-left: auto; align-self: flex-start; font: 700 14px/1.3 Consolas, monospace; letter-spacing: .08em; color: #ffa4bc }
+.member + .member { background: linear-gradient(115deg,#1e303a,#1a192d 63%) }
+.member + .member > span { color: #8ce5da }
+footer { border-top: 1px solid var(--rule); color: #aaaac4; font-size: 14px }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 }
+footer a { gap: 10px }
+footer svg { transform: rotate(180deg); width: 14px }
+
+@media (max-width: 1150px) {
+  .wrap { width: 88% }
+  .showcase { grid-template-columns: 52% 48% }
+  .project-info { padding: 25px 28px }
+  .actions { gap: 7px }
+  .outfits { gap: 6px }
+  .member { gap: 17px; padding: 23px }
+}
+@media (max-width: 960px) {
+  :root { --head: 66px }
+  .wrap { width: 90% }
+  .brand { font-size: 22px; gap: 8px }
+  .brand img { width: 29px }
+  .utilities { gap: 10px }
+  .showcase { grid-template-columns: 49% 51% }
+  .project-info { padding: 22px }
+  .project-info p { font-size: 14px }
+  .wardrobe { margin: 12px 0 18px }
+  .members { gap: 16px }
+  .member { gap: 13px; padding: 19px 17px }
+  .member p { font-size: 14px }
+}
+@media (min-width: 721px) and (max-width: 810px) {
+  .showcase { grid-template-columns: 47% 53% }
+  .project-info { padding: 20px 16px }
+  .outfits { gap: 5px }
+  .actions { gap: 5px }
+  .actions button { font-size: 13px; gap: 4px }
+  .member > span { display: none }
+}
+@media (max-width: 720px) {
+  .showcase { grid-template-columns: 1fr }
+  .stage { min-height: 0; aspect-ratio: 1.85; border-radius: 13px 13px 0 0 }
+  #pet { height: 72%; bottom: 21.3% }
+  .project-info { padding: 24px 30px 28px }
+  .project-info p { font-size: 15px }
+  .outfits { gap: 9px }
+  .actions button { height: 43px }
+  .member > span { display: none }
+}
+@media (max-width: 760px) {
+  :root { --head: 62px }
+  .topbar { display: flex; justify-content: space-between }
+  .utilities { gap: 4px; margin-right: -7px }
+  .github { padding: 0; width: 40px; height: 40px; border: none; justify-content: center }
+  .github span, .github .external { display: none }
+  .menu-toggle { display: grid; align-content: center; gap: 4px }
+  .menu-toggle span { display: block; height: 2px; width: 19px; background: currentColor }
+  [aria-expanded=true] span:nth-child(1) { transform: translateY(6px) rotate(45deg) }
+  [aria-expanded=true] span:nth-child(2) { visibility: hidden }
+  [aria-expanded=true] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg) }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: #131325; padding: 0 5%; height: 60px; justify-content: space-around; box-shadow: 0 10px 14px #07071652 }
+  nav.expanded { display: flex }
+  nav a::after { bottom: 6px }
+  h2 { font-size: 24px; gap: 11px }
+  h2 svg { width: 28px; height: 23px }
+  h2 span { font-size: 13px; margin-top: 4px }
+  .works { padding: 36px 0 42px }
+  h2 { margin-bottom: 21px }
+  .about { padding: 38px 0 45px }
+  .members { grid-template-columns: 1fr }
+  .member { gap: 20px; padding: 20px 24px }
+  .member > span { display: block }
+}
+@media (max-width: 630px) {
+  .works { padding-top: 30px }
+  h2 { font-size: 22px; margin-bottom: 17px }
+  .brand { font-size: 21px }
+  .stage { aspect-ratio: 1.43 }
+  #pet { height: 69% }
+  #motion { top: 12px; right: 12px }
+  .outfit-name { bottom: 3%; height: 33px }
+  .outfit-name span { font-size: 13px }
+  .project-info { padding: 20px 19px 23px }
+  .project-info h3 { font-size: 22px }
+  .project-info p { font-size: 14px }
+  .project-type { font-size: 12px }
+  .outfits { gap: 5px }
+  .actions { gap: 6px }
+  .actions button { font-size: 13px; gap: 4px; height: 40px }
+  .special svg { width: 15px; height: 15px }
+  .member > span { font-size: 12px }
+  .member { padding: 16px; gap: 14px }
+  .member img { width: clamp(66px, 20vw, 85px) }
+  .member h3 { font-size: 18px }
+  footer { font-size: 12px }
+  footer a { gap: 5px }
+}
+@media (max-width: 370px) {
+  .brand { font-size: 19px; gap: 5px }
+  .member > span, .special svg { display: none }
+  .project-info { padding-inline: 13px }
+  .project-info h3 { font-size: 20px }
+  .actions { gap: 4px }
+  footer { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
